@@ -1,0 +1,299 @@
+/*
+ * Solana Sewer Style Sheet
+ *
+ * This CSS defines a playful yet sleek look for the Solana Sewer dashboard.
+ * It uses a bold purple accent paired with earthy browns to evoke the
+ * memecoin “sewer” aesthetic. Sections alternate between dark and light
+ * backgrounds for clear visual separation.
+ */
+
+/* CSS Variables for easy theme adjustments */
+:root {
+  /* Colour palette emphasising brown and purple for a playful sewer vibe */
+  --primary-color: #b07d56;      /* warm brown accent */
+  --secondary-color: #8e44ad;    /* rich purple accent */
+  --background-dark: #1a0c05;    /* deep brown-black */
+  --background-light: #2b1143;   /* dark purple backdrop */
+  --text-color: #f8efe6;         /* light beige for high contrast */
+  --muted-text: #d4c1b3;         /* muted beige for descriptions */
+  --border-color: #3e271f;       /* subtle border tone */
+  --badge-bg: var(--secondary-color);   /* reuse purple for badges */
+  --badge-text: #ffffff;         /* white badge text */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Fun and friendly font stack; Comic Sans MS adds whimsy if available */
+  font-family: 'Segoe UI', 'Comic Sans MS', 'Comic Neue', sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--background-dark);
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Header */
+.site-header {
+  background-color: var(--background-dark);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 44px;
+  width: auto;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--muted-text);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+  background-image: url('assets/hero.png');
+  background-size: cover;
+  background-position: center;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 6, 36, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: var(--muted-text);
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: var(--background-dark);
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #6730c9;
+}
+
+.btn-secondary {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--primary-color);
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  text-decoration: none;
+  margin: 0.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-color);
+  color: var(--background-dark);
+}
+
+/* Sections */
+.section-dark {
+  background-color: var(--background-light);
+  padding: 3rem 0;
+}
+
+.section-light {
+  background-color: var(--background-dark);
+  padding: 3rem 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--primary-color);
+}
+
+/* Features grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.feature {
+  background-color: var(--background-dark);
+  padding: 1.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+}
+
+.feature h3 {
+  color: var(--primary-color);
+  margin-bottom: 0.75rem;
+}
+
+.feature p {
+  color: var(--muted-text);
+  font-size: 0.95rem;
+}
+
+/* Badge for coming soon */
+.feature.coming {
+  opacity: 0.8;
+}
+.badge {
+  display: inline-block;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+/* Leaderboard styles */
+.leaderboard-list {
+  list-style: none;
+  margin-top: 1rem;
+  padding-left: 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.leaderboard-list li {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: var(--muted-text);
+}
+
+.leaderboard-list li strong {
+  color: var(--primary-color);
+}
+
+/* Hole of Fame & Lame */
+.hole-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.hole-column {
+  flex: 1 1 250px;
+  background-color: var(--background-dark);
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.hole-column h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.hole-column ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.hole-column ul li {
+  margin-bottom: 0.6rem;
+  color: var(--muted-text);
+}
+
+.hole-column ul li strong {
+  color: var(--primary-color);
+}
+
+/* Social Links */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
